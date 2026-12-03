@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Clean · Propuesta para Prime Motors Wash</title>
+<!--FONTS-->
+<style>
+:root{
+  --asf:#16181D; --asf2:#1E2128; --asf3:#262A33;
+  --yel:#FFE600; --hue:#F4F2EE; --hue2:#E7E4DE;
+  --tq:#e4fc03; --tq2:#e4fc03;
+  --mut:#A3A8B2; --mut2:#5B606B;
+  --line:rgba(244,242,238,.14);
+  --d:'Barlow Condensed',Impact,sans-serif; --b:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B0C0F}
+body{font-family:var(--b);color:var(--hue);overflow:hidden;-webkit-font-smoothing:antialiased}
+.deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:var(--asf);color:var(--hue);
+  padding:104px 128px 120px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.slide.on{opacity:1;visibility:visible}
+.slide.light{background:var(--hue);color:var(--asf)}
+.slide.yel{background:var(--yel);color:var(--asf)}
+
+/* --- type --- */
+.k{font:700 22px/1 var(--b);letter-spacing:.22em;text-transform:uppercase;color:var(--yel);display:flex;align-items:center;gap:18px;margin-bottom:30px}
+.k:before{content:"";width:46px;height:6px;background:var(--yel);transform:skewX(-24deg)}
+.light .k,.yel .k{color:var(--asf)} .light .k:before{background:var(--asf)} .yel .k:before{background:var(--asf)}
+.light .k.t{color:var(--asf)} .light .k.t:before{background:var(--tq)}
+h1,h2,h3{font-family:var(--d);text-transform:uppercase;font-weight:800;letter-spacing:-.005em}
+h2{font-size:104px;line-height:.92;max-width:1500px}
+h2 em,h1 em{font-style:normal;color:var(--yel)}
+.light h2 em{color:var(--asf);background:linear-gradient(transparent 62%,var(--yel) 62%,var(--yel) 92%,transparent 92%);padding:0 6px}
+.lead{font-size:31px;line-height:1.42;color:var(--mut);max-width:1180px;margin-top:30px}
+.light .lead{color:#4A4E57}
+.lead b{color:var(--hue);font-weight:600}.light .lead b{color:var(--asf)}
+.small{font-size:19px;line-height:1.5;color:var(--mut)} .light .small{color:#5E626B}
+.num{font-family:var(--d);font-weight:800;line-height:.9;letter-spacing:-.01em}
+.y{color:var(--yel)} .tq{color:var(--tq2)} .light .tq{color:var(--asf);background:var(--tq);display:inline-block;padding:4px 10px 2px}
+
+/* --- chrome --- */
+.foot{position:absolute;left:128px;right:128px;bottom:44px;display:flex;align-items:center;justify-content:space-between;font:500 17px/1 var(--b);color:var(--mut2);letter-spacing:.04em}
+.light .foot{color:#9A9DA4}
+.foot .brand{display:flex;align-items:center;gap:12px;font:800 22px/1 var(--d);letter-spacing:.06em;color:inherit;text-transform:uppercase}
+.foot .brand svg{width:34px;height:34px}
+.yel .foot .brand svg,.light .foot .brand svg{--lg:#16181D;--lv:#FFE600}
+.light .foot .brand,.yel .foot .brand{color:var(--asf)}
+.foot .pg{font:700 20px/1 var(--d);letter-spacing:.1em}
+
+/* --- photo layouts --- */
+.ph{position:absolute;background-size:cover;background-position:center}
+.pw{position:absolute;overflow:hidden}.pw>.ph{inset:0}
+.ph:after{content:"";position:absolute;inset:0}
+.ph.fadeL:after{background:linear-gradient(90deg,var(--asf) 0%,rgba(22,24,29,.85) 18%,rgba(22,24,29,0) 55%)}
+.ph.dark:after{background:rgba(22,24,29,.62)}
+.ph.fadeB:after{background:linear-gradient(0deg,var(--asf) 0%,rgba(22,24,29,.7) 45%,rgba(22,24,29,.15) 100%)}
+.stripe{position:absolute;height:22px;background:repeating-linear-gradient(-45deg,var(--yel) 0 26px,var(--asf) 26px 52px)}
+.speed{position:absolute;display:flex;flex-direction:column;gap:14px}
+.speed i{display:block;height:10px;background:var(--yel);transform:skewX(-30deg)}
+
+/* --- components --- */
+.grid{display:grid;gap:28px}
+.card{background:var(--asf2);border:1px solid var(--line);border-radius:6px;padding:38px 40px;position:relative}
+.light .card{background:#fff;border:1px solid #E2DED6}
+.card h3{font-size:44px;line-height:1;margin-bottom:14px}
+.card p{font-size:22px;line-height:1.45;color:var(--mut)} .light .card p{color:#50545D}
+.tag{display:inline-block;font:700 16px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;border-radius:3px;background:var(--yel);color:var(--asf)}
+.tag.o{background:transparent;border:1.5px solid currentColor;color:var(--mut)}
+.tag.t{background:var(--tq);color:var(--asf)}
+.stat .num{font-size:150px}
+.stat .lab{font-size:24px;line-height:1.35;color:var(--mut);margin-top:12px;max-width:380px}
+.light .stat .lab{color:#50545D}
+.rule{height:1px;background:var(--line);margin:34px 0}
+.light .rule{background:#DAD6CE}
+ul.ck{list-style:none;display:grid;gap:18px}
+ul.ck li{font-size:25px;line-height:1.4;padding-left:46px;position:relative}
+ul.ck li:before{content:"";position:absolute;left:0;top:9px;width:22px;height:13px;border-left:5px solid var(--yel);border-bottom:5px solid var(--yel);transform:rotate(-45deg)}
+.light ul.ck li:before{border-color:var(--asf)}
+.light .card.dk ul.ck li:before{border-color:var(--yel)}
+ul.ck li span{color:var(--mut)} .light ul.ck li span{color:#5E626B}
+
+/* bars */
+.bar{height:100%;width:var(--w);transform-origin:left;}
+.on .grow{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms + 250ms)}
+.on .growv{animation:growv 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms + 250ms)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growv{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* entrance */
+.on .a{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*110ms + 120ms)}
+.on .af{animation:fade 1.4s ease both}
+.on .az{animation:phin 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes phin{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+.pw.mL{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 16%,#000 46%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 16%,#000 46%)}
+.pw.dim>.ph:after{background:rgba(22,24,29,.25)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* nav */
+.prog{position:fixed;left:0;bottom:0;height:5px;background:var(--yel);transition:width .4s;z-index:9}
+.hint{position:fixed;right:18px;bottom:14px;font:500 13px var(--b);color:#5B606B;z-index:9}
+
+/* tables */
+table.t{width:100%;border-collapse:collapse;font-size:21px}
+table.t th{font:700 16px/1.2 var(--b);letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:0 16px 14px;color:var(--mut);border-bottom:2px solid var(--yel)}
+.light table.t th{color:#5E626B;border-bottom-color:var(--asf)}
+table.t td{white-space:nowrap;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+.light table.t td{border-bottom:1px solid #DAD6CE}
+table.t td.r,table.t th.r{text-align:right;font-variant-numeric:tabular-nums}
+table.t tr.hl td{background:rgba(255,230,0,.1);font-weight:600}
+.light table.t tr.hl td{background:rgba(255,230,0,.28)}
+table.t tr.tot td{font-weight:700;border-bottom:none;border-top:2px solid currentColor}
+.neg{color:#E8846B} .light .neg{color:#B23A1E}
+
+@media print{
+  html,body{background:none;overflow:visible;height:auto}
+  .deck{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;page-break-after:always;break-after:page;transition:none}
+  .prog,.hint{display:none}
+  *{animation:none!important}
+}
+@page{size:1920px 1080px;margin:0}
+table.mm td{padding:8px 8px}table.mm th{padding:0 8px 10px}
+table.t td:first-child{white-space:normal}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <polygon points="6,19 17,19 15,24 4,24" style="fill:var(--lg,#FFE600)"/>
+    <polygon points="7,28 16,28 14,33 5,33" style="fill:var(--lg,#FFE600)"/>
+    <polygon points="8,37 14,37 12,42 6,42" style="fill:var(--lg,#FFE600)"/>
+    <path d="M17 41C17 22.5 28.5 11 42.5 11C54 11 62 19.5 62 31v12.5c0 3.6-2.6 6.5-6.4 6.5H24c-4 0-7-3.6-7-9Z" style="fill:var(--lg,#FFE600)"/>
+    <path d="M37 25.5H62v11H42c-2.9 0-5.3-2.4-5.3-5.3v-.6c0-2.8.1-5.1.3-5.1Z" style="fill:var(--lv,#16181D)"/>
+    <circle cx="27.5" cy="40" r="2.6" style="fill:var(--lv,#16181D)"/>
+  </symbol>
+</svg>
+
+<div class="deck" id="deck">
+
+<!-- 1 PORTADA -->
+<section class="slide" data-title="Portada">
+  <div class="pw mL dim" style="left:780px;top:0;width:1140px;height:1080px"><div class="ph az" style="background-image:url(img/portada.jpg);background-position:50% 30%"></div></div>
+  <div class="stripe a" style="left:0;bottom:0;width:860px;--i:6"></div>
+  <div style="position:relative;z-index:2;margin-top:40px">
+    <div class="a" style="display:flex;align-items:center;gap:22px;--i:0">
+      <svg width="92" height="92"><use href="#logo"/></svg>
+      <div style="font:800 64px/1 var(--d);letter-spacing:.05em">URBAN CLEAN</div>
+    </div>
+    <div class="k a" style="margin-top:110px;--i:1">Propuesta para la gerencia de Prime Motors Wash</div>
+    <h1 class="a" style="font-size:190px;line-height:.84;--i:2">Listo antes<br>que tu <em>moto.</em></h1>
+    <p class="lead a" style="max-width:720px;--i:3">Spa exprés en seco de <b>cascos, tenis y gorras</b>, dentro de Prime, mientras el cliente espera su lavado.</p>
+    <div class="a small" style="margin-top:70px;--i:4;font-size:21px">Cali · diciembre de 2026 · Modelo de negocio v7.7</div>
+  </div>
+</section>
+
+<!-- 2 OPORTUNIDAD -->
+<section class="slide" data-title="La oportunidad">
+  <div class="k a">La oportunidad</div>
+  <h2 class="a" style="--i:1">Cada día, ~78 moteros esperan <em>35 minutos</em> en Prime con el casco en la mano.</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:96px;gap:48px">
+    <div class="stat a" style="--i:2"><div class="num y" data-count="77.5" data-dec="1">77,5</div><div class="lab">motos al día en promedio (70 a 85), de lunes a lunes</div></div>
+    <div class="stat a" style="--i:3"><div class="num">35<span style="font-size:60px"> min</span></div><div class="lab">tarda el lavado de la moto: tiempo muerto para el cliente</div></div>
+    <div class="stat a" style="--i:4"><div class="num">20<span style="font-size:60px"> min</span></div><div class="lab">toma un servicio de Urban Clean, de recibo a cobro</div></div>
+    <div class="stat a" style="--i:5"><div class="num y">0</div><div class="lab">lavaderos en Cali que le limpien al cliente casco, tenis y gorra mientras espera</div></div>
+  </div>
+  <p class="lead a" style="--i:6;margin-top:80px">La espera ya existe. <b>Urban Clean la convierte en venta</b>, sin quitarle un minuto al cliente ni trabajo al lavadero.</p>
+</section>
+
+<!-- 3 PROBLEMA -->
+<section class="slide" data-title="El problema">
+  <div class="pw mL dim" style="right:0;top:0;width:900px;height:1080px"><div class="ph az" style="background-image:url(img/lluvia.jpg);background-position:50% 55%"></div></div>
+  <div style="position:relative;z-index:2;max-width:1000px">
+    <div class="k a">El problema del motero</div>
+    <h2 class="a" style="--i:1;font-size:96px">Sol, sudor y aguacero.<br>El casco <em>huele</em>.</h2>
+    <div class="grid" style="margin-top:54px;gap:18px">
+      <div class="card a" style="--i:2;display:flex;gap:30px;align-items:center;padding:28px 36px"><div class="num y" style="font-size:72px;min-width:290px;white-space:nowrap">1-8 días</div><p style="font-size:23px">Lo que tarda un especialista en devolver los tenis o el casco. Run Clean entrega en 1-2 días; Clean Rabbit, en 5-8.</p></div>
+      <div class="card a" style="--i:3;display:flex;gap:30px;align-items:center;padding:28px 36px"><div class="num y" style="font-size:72px;min-width:290px;white-space:nowrap">$25-45 mil</div><p style="font-size:23px">Lo que cuesta afuera limpiar un casco o un par de tenis. En Cali no encontramos un servicio especializado de cascos.</p></div>
+      <div class="card a" style="--i:4;display:flex;gap:30px;align-items:center;padding:28px 36px"><div class="num y" style="font-size:72px;min-width:290px;white-space:nowrap">En casa</div><p style="font-size:23px">El acolchado se moja, tarda en secar y el olor vuelve. Por eso casi nadie lo hace.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 SOLUCION -->
+<section class="slide light" data-title="La solución">
+  <div class="k t a">La solución</div>
+  <h2 class="a" style="--i:1">Limpieza en seco, <em>a la vista</em>, en el tiempo del lavado.</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:64px;gap:30px;align-items:stretch">
+    <div class="card a" style="--i:2;padding:0;overflow:hidden;display:flex;flex-direction:column">
+      <div style="height:350px;background:url(img/casco_neon.jpg) center/cover"></div>
+      <div style="padding:30px 36px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Casco Xpress</h3><span class="num" style="font-size:52px">~8 min</span></div>
+        <p>Espuma por fuera y por dentro, neutralizador de olores en el acolchado, visor con Clear Go y secado con microfibra.</p>
+      </div>
+    </div>
+    <div class="card a" style="--i:3;padding:0;overflow:hidden;display:flex;flex-direction:column">
+      <div style="height:350px;background:url(img/tenis.jpg) center/cover"></div>
+      <div style="padding:30px 36px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Tenis Xpress</h3><span class="num" style="font-size:52px">~12 min</span></div>
+        <p>Capellada con espuma, cordones, borde de suela y neutralizador por dentro.</p>
+      </div>
+    </div>
+    <div class="card a" style="--i:4;padding:0;overflow:hidden;display:flex;flex-direction:column">
+      <div style="height:350px;background:url(img/gorra.jpg) 50% 55%/cover"></div>
+      <div style="padding:30px 36px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Gorra Xpress</h3><span class="num" style="font-size:52px">~6 min</span></div>
+        <p>Espuma por fuera y neutralizador en la banda de sudor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 PRECIOS -->
+<section class="slide" data-title="Precios">
+  <div class="k a">Precios de arranque · IVA incluido</div>
+  <h2 class="a" style="--i:1">Para el lanzamiento: lavada + casco por <em>$25.000</em>.</h2>
+  <div class="grid" style="grid-template-columns:1.15fr repeat(3,minmax(0,1fr));margin-top:44px;gap:24px">
+    <div class="card a" style="--i:2;background:var(--yel);color:var(--asf);border:none;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between">
+      <div><span class="tag" style="background:var(--asf);color:var(--yel)">Combo estrella · mes 1</span>
+      <h3 style="font-size:58px;margin-top:26px">Lavada básica<br>+ Casco Xpress</h3></div>
+      <div><div class="num fit" style="font-size:170px">$25.000</div>
+      <p style="color:var(--asf);font-size:21px;margin-top:10px;line-height:1.35">Solo el mes de inauguración: cualquier lavada + <b>$10.000</b> por el casco (premium $30.000, pro $33.000). <b>$2.500 menos</b> que el casco suelto. Desde el mes 2, casco a $12.500.</p></div>
+    </div>
+    <div class="card a" style="--i:3"><p>Gorra Xpress</p><div class="num fit" style="font-size:96px;margin-top:8px">$10.500</div></div>
+    <div class="card a" style="--i:4"><p>Casco Xpress</p><div class="num fit" style="font-size:96px;margin-top:8px">$12.500</div></div>
+    <div class="card a" style="--i:5"><p>Tenis Xpress (el par)</p><div class="num fit" style="font-size:96px;margin-top:8px">$16.500</div></div>
+    <div class="card a" style="--i:6;border-color:var(--yel)"><p>Combo casco + Tenis Xpress</p><div class="num y fit" style="font-size:96px;margin-top:8px">$27.000</div><p style="font-size:19px;margin-top:6px">$2.000 menos que por separado</p></div>
+    <div class="card a" style="--i:7"><p>Tenis Xpress x2 · x3 pares</p><div class="num fit" style="font-size:64px;margin-top:8px">$31.000</div><div class="num fit" style="font-size:64px;margin-top:2px">$45.000</div><p style="font-size:19px;margin-top:6px">$15.500 y $15.000 por par</p></div>
+    <div class="card a" style="--i:8"><p>Ticket promedio del modelo</p><div class="num fit" style="font-size:96px;margin-top:8px">$22.000</div><p style="font-size:19px;margin-top:6px">$21.500 en el mes 1</p></div>
+  </div>
+</section>
+
+<!-- 6 COMPETENCIA -->
+<section class="slide" data-title="Competencia">
+  <div class="k a">Frente a la competencia</div>
+  <h2 class="a" style="--i:1">Más económico que todos. Y en <em>minutos</em>, no en días.</h2>
+  <div class="grid" style="grid-template-columns:1.35fr 1fr;gap:90px;margin-top:44px">
+    <div class="a" style="--i:2">
+      <div class="small" style="text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:18px">Tenis, precio por par</div>
+      <div id="compT"></div>
+      <div class="small" style="text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin:30px 0 18px">Casco, precio por unidad</div>
+      <div id="compC"></div>
+    </div>
+    <div class="a" style="--i:3">
+      <div class="card" style="border-color:var(--yel);margin-bottom:24px"><div class="num y" style="font-size:110px">15-30 min</div><p style="margin-top:8px">Entrega de Urban Clean, mientras se lava la moto.</p></div>
+      <div class="card" style="margin-bottom:24px"><div class="num" style="font-size:110px;color:var(--mut)">1-8 días</div><p style="margin-top:8px">Entrega de la competencia (Run Clean 1-2 días, Clean Rabbit 5-8).</p></div>
+      <p class="small"><b style="color:var(--hue)">Run Clean</b> (3 sedes en Cali) es el competidor directo: cobra IVA, tiene buenas reseñas y <b style="color:var(--yel)">no limpia cascos</b>. Precios consultados en nov-dic 2026.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 RECORRIDO -->
+<section class="slide light" data-title="Recorrido">
+  <div class="k t a">Cómo funciona dentro de Prime</div>
+  <h2 class="a" style="--i:1">El cliente sale con todo limpio <em>antes que su moto</em>.</h2>
+  <div class="a" style="--i:2;margin-top:84px;position:relative">
+    <div style="display:flex;justify-content:space-between;font:700 18px var(--b);letter-spacing:.1em;color:#7A7E87;margin-bottom:12px"><span>MIN 0</span><span>MIN 35</span></div>
+    <div style="display:flex;align-items:center;gap:20px;margin-bottom:16px">
+      <div style="width:200px;font:800 28px var(--d);text-transform:uppercase">Moto</div>
+      <div style="flex:1;height:54px;background:#D9D5CD;border-radius:4px;position:relative"><div class="bar grow" style="--w:100%;background:#8E929A;border-radius:4px"></div><span style="position:absolute;left:22px;top:14px;font:600 20px var(--b);color:#fff">Lavado de la moto · 35 min</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px">
+      <div style="width:200px;font:800 28px var(--d);text-transform:uppercase">Urban Clean</div>
+      <div style="flex:1;height:54px;position:relative;display:flex;gap:4px">
+        <div class="bar grow" style="--i:2;width:14.3%;background:var(--tq);border-radius:4px 0 0 4px"></div>
+        <div class="bar grow" style="--i:4;width:8.6%;background:#C2D600"></div>
+        <div class="bar grow" style="--i:6;width:68.6%;background:var(--asf);display:flex;align-items:center;padding-left:20px;color:var(--yel);font:600 20px var(--b)">Casco ~8 + tenis ~12 + gorra ~6 min</div>
+        <div class="bar grow" style="--i:8;flex:1;background:var(--yel);border-radius:0 4px 4px 0"></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:22px;margin-top:64px">
+    <div class="card a" style="--i:3"><div class="num tq" style="font-size:44px">0-5 min</div><h3 style="font-size:32px;margin:10px 0">Captación</h3><p style="font-size:19px">Hablador con QR o el personal de Prime lo menciona al recibir la moto.</p></div>
+    <div class="card a" style="--i:4"><div class="num tq" style="font-size:44px">5-8 min</div><h3 style="font-size:32px;margin:10px 0">Cierre</h3><p style="font-size:19px">Si pidió casco, se le ofrece el combo con tenis por $14.500 más.</p></div>
+    <div class="card a" style="--i:5"><div class="num tq" style="font-size:44px">8-32 min</div><h3 style="font-size:32px;margin:10px 0">Limpieza</h3><p style="font-size:19px">Una prenda tras otra, en el mesón a la vista de quien espera.</p></div>
+    <div class="card a" style="--i:6"><div class="num tq" style="font-size:44px">Entrega</div><h3 style="font-size:32px;margin:10px 0">Cobro</h3><p style="font-size:19px">Foto de antes y después por WhatsApp, QR Bre-B y factura electrónica.</p></div>
+    <div class="card a" style="--i:7;background:var(--asf);color:var(--hue);border:none"><div class="num y" style="font-size:44px">Día 15</div><h3 style="font-size:32px;margin:10px 0">Vuelve</h3><p style="font-size:19px;color:var(--mut)">Recordatorio automático y tarjeta de sellos: el 6.º es gratis. Y vuelve con su moto.</p></div>
+  </div>
+</section>
+
+<!-- 8 PROMESA -->
+<section class="slide" data-title="La promesa">
+  <div class="ph af" style="inset:0;background-image:url(img/cliente.jpg);background-position:60% 40%"></div>
+  <div class="ph" style="inset:0;background:linear-gradient(90deg,rgba(22,24,29,.96) 0%,rgba(22,24,29,.88) 45%,rgba(22,24,29,.35) 100%)"></div>
+  <div style="position:relative;z-index:2">
+    <div class="k a">La promesa al cliente</div>
+    <h2 class="a" style="--i:1;font-size:150px;line-height:.86">Listo antes<br>que tu <em>moto</em>.</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:30px;margin-top:80px;max-width:1240px">
+      <div class="card a" style="--i:2;background:rgba(30,33,40,.86)"><span class="tag t">Garantía de tiempo</span><p style="font-size:26px;margin-top:22px;color:var(--hue)">Al recibir, le decimos la hora exacta de entrega: <b class="y">su casco queda listo a tiempo con la entrega de su moto.</b></p></div>
+      <div class="card a" style="--i:3;background:rgba(30,33,40,.86)"><span class="tag t">Garantía de olor</span><p style="font-size:26px;margin-top:22px;color:var(--hue)">Si en 3 días vuelve el olor, <b class="y">se limpia otra vez gratis</b>. Sin discutir.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 QUE GANA PRIME -->
+<section class="slide yel" data-title="Qué gana Prime">
+  <div class="k a">Qué gana Prime Motors Wash</div>
+  <div style="display:flex;gap:80px;align-items:flex-end">
+    <h2 class="a" style="--i:1;font-size:112px;max-width:1000px">El 20% de la utilidad. Cada mes. Sin poner trabajo.</h2>
+    <div class="a num" style="--i:2;font-size:330px;line-height:.78">20%</div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:22px;margin-top:66px">
+    <div class="card a" style="--i:3;background:var(--asf);border:none;color:var(--hue)"><h3 class="y" style="font-size:38px">Pauta que no paga</h3><p>Urban Clean invierte $1.200.000 al mes en Meta, TikTok y marketing local para traer moteros a este punto.</p></div>
+    <div class="card a" style="--i:4;background:var(--asf);border:none;color:var(--hue)"><h3 class="y" style="font-size:38px">Clientes de Relevo</h3><p>Como distribuidor oficial, la publicidad de Relevo trae compradores que conocen el lavadero.</p></div>
+    <div class="card a" style="--i:5;background:var(--asf);border:none;color:var(--hue)"><h3 class="y" style="font-size:38px">Una razón para elegirlo</h3><p>Ningún otro lavadero de Cali entrega casco, tenis y gorra limpios mientras lavan la moto.</p></div>
+    <div class="card a" style="--i:6;background:var(--asf);border:none;color:var(--hue)"><h3 class="y" style="font-size:38px">Clientes que vuelven</h3><p>Recordatorio a los 15 días y tarjeta de sellos: cada visita a Urban Clean trae la moto.</p></div>
+    <div class="card a" style="--i:7;background:var(--asf);border:none;color:var(--hue)"><h3 class="y" style="font-size:38px">Visibilidad en redes</h3><p>Las redes de Urban Clean y, después, los domicilios muestran dónde queda Prime.</p></div>
+    <div class="card a" style="--i:8;background:var(--asf);border:none;color:var(--hue)"><h3 class="y" style="font-size:38px">Cero gestión</h3><p>Personal, compras, inventario, nómina y contabilidad los maneja Urban Clean.</p></div>
+  </div>
+</section>
+
+<!-- 10 EL ACUERDO -->
+<section class="slide" data-title="El acuerdo">
+  <div class="k a">El acuerdo en una página</div>
+  <h2 class="a" style="--i:1">Prime pone el espacio y el préstamo. <em>Urban Clean opera</em>.</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px">
+    <div class="card a" style="--i:2;border-top:6px solid var(--yel)"><span class="tag">Prime Motors Wash</span>
+      <p style="margin-top:22px"><b style="color:var(--hue)">Aporta:</b> espacio de 2×2 m, sillas de espera, luz, internet, ubicación visible y el préstamo sin intereses, por tramos.</p>
+      <p style="margin-top:16px"><b style="color:var(--hue)">Recibe:</b> 20% de la utilidad cada mes (10% arriendo + 10% ganancia) y la devolución completa del préstamo.</p></div>
+    <div class="card a" style="--i:3;border-top:6px solid var(--tq2)"><span class="tag t">Administrador</span>
+      <p style="margin-top:22px"><b style="color:var(--hue)">Aporta:</b> toda la gestión: personal, compras, inventario, pauta, dashboard, contador e informe mensual.</p>
+      <p style="margin-top:16px"><b style="color:var(--hue)">Recibe:</b> el resto de la utilidad como dividendos: 60% con deuda, 80% sin deuda. No tiene sueldo.</p></div>
+    <div class="card a" style="--i:4;border-top:6px solid var(--mut)"><span class="tag o">Urban Clean SAS</span>
+      <p style="margin-top:22px"><b style="color:var(--hue)">Pone:</b> equipos, insumos, marca, dos personas contratadas (técnico 42 h + auxiliar 21 h) y el inventario Relevo.</p>
+      <p style="margin-top:16px"><b style="color:var(--hue)">Paga</b> todos los gastos antes de repartir. Solo se reparte la utilidad positiva.</p></div>
+  </div>
+  <div class="a" style="--i:5;margin-top:54px">
+    <div class="small" style="text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:16px">Reparto de la utilidad</div>
+    <div style="display:flex;align-items:center;gap:24px;margin-bottom:14px"><div style="width:240px;font-size:21px">Mientras hay deuda</div>
+      <div style="flex:1;display:flex;height:56px;gap:4px;font:800 26px var(--d)">
+        <div class="grow" style="--i:6;width:20%;background:var(--yel);color:var(--asf);display:flex;align-items:center;padding-left:16px">20% PRIME</div>
+        <div class="grow" style="--i:7;width:20%;background:#C9A100;color:var(--asf);display:flex;align-items:center;padding-left:16px">20% ABONO A PRIME</div>
+        <div class="grow" style="--i:8;flex:1;background:var(--asf3);display:flex;align-items:center;padding-left:16px">60% ADMINISTRADOR</div></div></div>
+    <div style="display:flex;align-items:center;gap:24px"><div style="width:240px;font-size:21px">Deuda saldada</div>
+      <div style="flex:1;display:flex;height:56px;gap:4px;font:800 26px var(--d)">
+        <div class="grow" style="--i:9;width:20%;background:var(--yel);color:var(--asf);display:flex;align-items:center;padding-left:16px">20% PRIME</div>
+        <div class="grow" style="--i:10;flex:1;background:var(--asf3);display:flex;align-items:center;padding-left:16px">80% ADMINISTRADOR</div></div></div>
+  </div>
+</section>
+
+<!-- 11 QUE SE NECESITA -->
+<section class="slide light" data-title="Lo que se necesita">
+  <div class="pw mL" style="right:0;top:0;width:780px;height:1080px"><div class="ph az" style="background-image:url(img/limpia_moto.jpg);background-position:45% 50%"></div></div>
+  <div style="max-width:1000px">
+    <div class="k t a">Lo que se necesita del lavadero</div>
+    <h2 class="a" style="--i:1;font-size:96px">Un espacio de <em>2×2 m</em>. Lo demás lo pone Urban Clean.</h2>
+    <ul class="ck a" style="--i:2;margin-top:64px;gap:24px">
+      <li>Espacio de 2×2 m <span>visible desde la zona donde esperan los clientes</span></li>
+      <li>Sillas o banca para la espera</li>
+      <li>Un punto eléctrico <span>para la iluminación</span></li>
+      <li>Internet (WiFi) <span>para WhatsApp, el dashboard y la factura electrónica</span></li>
+      <li>Permiso para habladores con QR y un pendón</li>
+      <li>Que el personal de Prime <b>mencione el servicio</b> <span>al recibir la moto: es el canal que más vende</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 12 DIVISOR NUMEROS -->
+<section class="slide" data-title="Los números">
+  <div class="ph af" style="inset:0;background-image:url(img/moto_casco.jpg);background-position:50% 60%"></div>
+  <div class="ph" style="inset:0;background:rgba(22,24,29,.78)"></div>
+  <div class="stripe a" style="left:0;right:0;top:0;--i:2"></div>
+  <div style="position:relative;z-index:2;margin-top:250px">
+    <div class="k a">Segunda parte</div>
+    <h1 class="a" style="--i:1;font-size:230px;line-height:.82">Los <em>números</em></h1>
+    <p class="lead a" style="--i:2;color:var(--hue);opacity:.85">Todas las cifras salen del Modelo de Negocio v7.7. Ventas con IVA; utilidad sin IVA.</p>
+  </div>
+</section>
+
+<!-- 13 CIFRAS CLAVE -->
+<section class="slide" data-title="Cifras clave">
+  <div class="k a">Cifras clave</div>
+  <h2 class="a" style="--i:1">Con 14 servicios al día, Urban Clean <em>cubre todos sus gastos</em>.</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px">
+    <div class="card a" style="padding:30px 36px;--i:2"><p>Ticket promedio</p><div class="num" style="font-size:92px;margin:8px 0" data-count="22000" data-money>$22.000</div><p>$18.487 sin IVA. Supone 6 de cada 10 servicios en combo casco + tenis</p></div>
+    <div class="card a" style="padding:30px 36px;--i:3"><p>Gasto variable del servicio promedio</p><div class="num" style="font-size:92px;margin:8px 0" data-count="2332" data-money>$2.332</div><p>Insumos Relevo, desgaste de herramientas y provisión del Régimen Simple (2%)</p></div>
+    <div class="card a" style="padding:30px 36px;--i:4;border-color:var(--yel)"><p>Lo que deja cada servicio (sin IVA ni insumos)</p>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin-top:16px;font-size:22px">
+        <span>Casco con la lavada (mes 1)</span><b class="num" style="font-size:34px">$6.957</b>
+        <span>Casco Xpress</span><b class="num" style="font-size:34px">$9.016</b>
+        <span>Tenis Xpress</span><b class="num" style="font-size:34px">$12.414</b>
+        <span>Combo casco + tenis</span><b class="num y" style="font-size:34px">$19.783</b>
+      </div></div>
+    <div class="card a" style="padding:30px 36px;--i:5"><p>Gastos fijos al mes</p><div class="num" style="font-size:92px;margin:8px 0">$6,7 M</div><p>Nómina $4,7 M (70%), pauta $1,2 M, contador, reserva y sistemas</p></div>
+    <div class="card a" style="padding:30px 36px;--i:6;background:var(--yel);color:var(--asf);border:none"><p style="color:var(--asf)">Punto de equilibrio</p><div class="num" style="font-size:92px;margin:8px 0">14 / día</div><p style="color:var(--asf)">El 18% de las 77,5 motos diarias, con el ticket promedio de $22.000</p></div>
+    <div class="card a" style="padding:30px 36px;--i:7"><p>Capacidad con el equipo</p><div class="num" style="font-size:92px;margin:8px 0">24 / día</div><p>~20 min por servicio en 8 h; dos personas en los picos de viernes y sábado</p></div>
+  </div>
+</section>
+
+<!-- 14 EQUILIBRIO -->
+<section class="slide" data-title="Punto de equilibrio">
+  <div class="k a">Resultado del mes según los servicios al día</div>
+  <h2 class="a" style="--i:1;font-size:78px;max-width:1660px">Desde 14 servicios al día ganamos. Cada servicio diario extra suma <em>~$501.000</em> al mes.</h2>
+  <div class="a" style="--i:2;margin-top:30px;position:relative;height:580px" id="be"></div>
+</section>
+
+<!-- 14b PRODUCTOS RELEVO -->
+<section class="slide" data-title="Productos Relevo">
+  <div class="k a">Productos Relevo · distribuidor oficial</div>
+  <h2 class="a" style="--i:1;font-size:78px;max-width:1660px">Cada producto Relevo deja ganancia desde la <em>primera venta</em>.</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.05fr;gap:40px;margin-top:34px">
+    <div class="card a" style="--i:2;padding:30px 36px">
+      <p>Espuma limpiadora 150 ml · precio al público</p>
+      <div style="display:flex;align-items:baseline;gap:18px;margin:6px 0 18px"><div class="num" style="font-size:84px">$50.000</div><span class="small">con IVA</span></div>
+      <div style="display:flex;height:58px;gap:3px">
+        <div class="grow" style="--i:3;width:15.97%;background:#3A3F4A"></div>
+        <div class="grow" style="--i:4;width:60.5%;background:#5B606B"></div>
+        <div class="grow" style="--i:5;width:1.68%;background:#8A8F99"></div>
+        <div class="grow" style="--i:6;flex:1;background:var(--yel)"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin-top:18px;font-size:21px">
+        <span style="color:var(--mut)">IVA para la DIAN</span><b>$7.983</b>
+        <span style="color:var(--mut)">Lo que se le paga a Relevo (72% del precio sin IVA)</span><b>$30.252</b>
+        <span style="color:var(--mut)">Provisión Régimen Simple (2%)</span><b>$840</b>
+        <span class="y" style="font-weight:700">Le queda a Urban Clean</span><b class="num y" style="font-size:40px">$10.924</b>
+      </div>
+    </div>
+    <div class="a" style="--i:3">
+      <table class="t" style="font-size:21px">
+        <tr><th>Producto</th><th class="r">Precio al público</th><th class="r">Ganancia 28%</th><th class="r">Con 32%</th></tr>
+        <tr><td>Neutralizador 120 ml</td><td class="r">$35.000</td><td class="r">$7.647</td><td class="r">$8.824</td></tr>
+        <tr class="hl"><td>Espuma limpiadora 150 ml</td><td class="r">$50.000</td><td class="r">$10.924</td><td class="r">$12.605</td></tr>
+        <tr><td>Kit Limpieza en Seco</td><td class="r">$70.000</td><td class="r">$15.294</td><td class="r">$17.647</td></tr>
+        <tr><td>Kit Viajero</td><td class="r">$110.000</td><td class="r">$24.034</td><td class="r">$27.731</td></tr>
+        <tr><td>Kit Épico</td><td class="r">$150.000</td><td class="r">$32.773</td><td class="r">$37.815</td></tr>
+      </table>
+      <p class="small" style="margin-top:14px">Relevo nos vende con 28% de descuento sobre el precio sin IVA; sube a 32% cuando las compras del mes pasan de $1.000.000. Ganancia después de la provisión del 2%.</p>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr) 1.35fr;gap:22px;margin-top:30px">
+    <div class="card a" style="--i:4;padding:24px 30px"><p style="font-size:19px">Punto de equilibrio · 31 al mes</p><div class="num" style="font-size:58px;margin-top:6px">$338.655</div><p style="font-size:18px">al mes · $3,9 M en el año 1</p></div>
+    <div class="card a" style="--i:5;padding:24px 30px"><p style="font-size:19px">Moderado · 37 al mes</p><div class="num" style="font-size:58px;margin-top:6px">$404.202</div><p style="font-size:18px">al mes · $4,2 M en el año 1</p></div>
+    <div class="card a" style="--i:6;padding:24px 30px"><p style="font-size:19px">Optimista · 46 al mes</p><div class="num y" style="font-size:58px;margin-top:6px">$502.521</div><p style="font-size:18px">al mes · $5,5 M en el año 1</p></div>
+    <div class="card a" style="--i:7;padding:24px 30px;background:var(--yel);color:var(--asf);border:none"><p style="font-size:19px;color:var(--asf);line-height:1.4"><b>Ya están en las cuentas.</b> Con 14 servicios al día, los productos ponen $338.655 de los $389.059 de utilidad. Sin ellos, el equilibrio subiría de 13,2 a 13,9 servicios al día.</p></div>
+  </div>
+</section>
+
+<!-- 14c PARTNER RELEVO -->
+<section class="slide light" data-title="Partner Relevo">
+  <div class="k a">Beneficios de ser Partner Relevo</div>
+  <h2 class="a" style="--i:1;font-size:86px;max-width:1660px">Relevo no solo nos vende productos: nos entrega el <em>know-how</em>.</h2>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:22px;margin-top:44px">
+    <div class="card dk a" style="--i:2;grid-row:span 2;background:var(--asf);border:none;color:var(--hue);padding:40px 44px">
+      <span class="tag">El más importante</span>
+      <h3 class="y" style="font-size:56px;margin-top:22px">Capacitación<br><span style="white-space:nowrap">y know-how</span></h3>
+      <p style="color:var(--mut);font-size:22px">Relevo capacita al equipo en todo lo necesario para dar un servicio de calidad con sus productos.</p>
+      <ul class="ck" style="margin-top:26px;gap:14px">
+        <li style="font-size:22px">El paso a paso de cada servicio</li>
+        <li style="font-size:22px">Cuánto producto usar por prenda</li>
+        <li style="font-size:22px">Cómo tratar cada material</li>
+        <li style="font-size:22px">Capacitación continua con cada producto nuevo</li>
+      </ul>
+    </div>
+    <div class="card a" style="--i:3;padding:30px 34px"><h3 style="font-size:34px">Descuento que crece</h3><p style="font-size:20px">28% sobre el precio sin IVA; 32% con compras de más de $1.000.000 al mes, y hasta 37% con más volumen.</p></div>
+    <div class="card a" style="--i:4;padding:30px 34px"><h3 style="font-size:34px">Vitrina sin costo</h3><p style="font-size:20px">Relevo presta la estantería: $0 en la inversión.</p></div>
+    <div class="card a" style="--i:5;padding:30px 34px"><h3 style="font-size:34px">Activaciones y contenido</h3><p style="font-size:20px">Promotores en el punto (las ventas quedan para Urban Clean) y videos para el TV y las redes.</p></div>
+    <div class="card a" style="--i:6;padding:30px 34px"><h3 style="font-size:34px">Marca que trae clientes</h3><p style="font-size:20px">Marca nacional (también en Rigo Go), proveedor en Cali con entrega rápida y productos amigables con el ambiente.</p></div>
+  </div>
+</section>
+
+<!-- 15 ESCENARIOS -->
+<section class="slide light" data-title="Escenarios">
+  <div class="k t a">Tres escenarios</div>
+  <h2 class="a" style="--i:1;font-size:84px">A 18 al día, Prime recupera su préstamo en el <em>mes 26</em>. A 24, en el <em>mes 9</em>.</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px" id="esc"></div>
+</section>
+
+<!-- 16 LO QUE RECIBE PRIME -->
+<section class="slide" data-title="Lo que recibe Prime">
+  <div class="k a">Lo que recibe Prime en el año 1</div>
+  <h2 class="a" style="--i:1">En el escenario optimista, Prime recibe <em>$16,7 M</em> el primer año.</h2>
+  <div class="a" style="--i:2;margin-top:70px" id="prime"></div>
+  <div class="a small" style="--i:5;margin-top:36px;display:flex;gap:40px">
+    <span><i style="display:inline-block;width:18px;height:18px;background:var(--yel);vertical-align:-3px;margin-right:10px"></i>Participación del 20% (arriendo + ganancia)</span>
+    <span><i style="display:inline-block;width:18px;height:18px;background:var(--tq2);vertical-align:-3px;margin-right:10px"></i>Devolución del préstamo (20% de abono)</span>
+  </div>
+  <p class="small a" style="--i:6;margin-top:16px">Después de saldar la deuda, Prime sigue recibiendo su 20% mientras el negocio opere en su lavadero: ~$1,08 M al mes a 24 servicios al día.</p>
+</section>
+
+<!-- 17 INVERSION -->
+<section class="slide" data-title="Inversión">
+  <div class="k a">La inversión que pedimos</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:60px">
+    <h2 class="a" style="--i:1;font-size:84px;max-width:1060px">Préstamo sin intereses de hasta <em>$9,2 M</em>, entregado por tramos.</h2>
+    <div class="a" style="--i:2;text-align:right"><div class="num y" style="font-size:150px">$9.215.900</div><div class="small">máximo, si el arranque es de 8 y 10 servicios al día</div></div>
+  </div>
+  <div class="a" style="--i:3;margin-top:40px" id="inv"></div>
+  <div class="grid a" style="--i:4;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px">
+    <div class="card" style="padding:28px 32px"><h3 style="font-size:32px" class="y">La deuda es lo que se entregue</h3><p style="font-size:20px">El fondo de arranque solo se pide si el mes cierra en negativo, con el informe mensual como soporte.</p></div>
+    <div class="card" style="padding:28px 32px"><h3 style="font-size:32px" class="y">Puede bajar</h3><p style="font-size:20px">Con un arranque de 10 y 14 al día: $6.623.314. Con 10 y 12: $7.236.372. Sin el TV: $1.200.000 menos.</p></div>
+    <div class="card" style="padding:28px 32px"><h3 style="font-size:32px" class="y">Se devuelve con la utilidad</h3><p style="font-size:20px">20% de cada mes positivo, sin intereses ni cuota mínima. Los equipos respaldan el préstamo.</p></div>
+  </div>
+  <p class="small a" style="--i:5;margin-top:18px;font-size:17px">Si el mes 3 (y el 4 en el Moderado) también cierran en negativo y se cubren con tramos, el préstamo llega a $9.828.958 (Punto de Equilibrio) o $9.940.957 (Moderado). Incluye la oferta de lanzamiento del mes 1. El compromiso conversado era de $6,4 M.</p>
+</section>
+
+<!-- 18 CONTROL Y RIESGOS -->
+<section class="slide light" data-title="Control y riesgos">
+  <div class="k t a">Control y riesgos</div>
+  <h2 class="a" style="--i:1">Prime ve los números <em>cuando quiera</em>.</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.5fr;gap:60px;margin-top:56px">
+    <div class="a" style="--i:2">
+      <ul class="ck" style="gap:22px">
+        <li>Cada venta con <b>factura electrónica</b>. <span>Nada se cobra por fuera.</span></li>
+        <li><b>Dashboard</b> abierto para Prime. <span>% de motos que compran, ticket, combos, recompra.</span></li>
+        <li><b>Informe mensual</b> en los primeros 10 días. <span>Ventas, IVA, gastos con soportes, reparto y saldo de la deuda.</span></li>
+        <li>El <b>IVA</b> se guarda en una cuenta aparte <span>desde el día en que se cobra.</span></li>
+      </ul>
+    </div>
+    <div class="a" style="--i:3">
+      <table class="t">
+        <tr><th>Riesgo</th><th>Cómo se maneja</th></tr>
+        <tr class="hl"><td>Ventas por debajo de 14 al día</td><td>Revisión obligatoria en el mes 3: precio, oferta, pauta o continuidad</td></tr>
+        <tr><td>El combo ($27.000) cuesta más que el lavado ($20.000)</td><td>Medir la disposición a pagar antes de abrir</td></tr>
+        <tr><td>Más cascos solos de lo esperado</td><td>Medir el mix cada semana y reforzar el combo</td></tr>
+        <tr><td>Falta el técnico</td><td>Auxiliar entrenado y manual de operación escrito</td></tr>
+        <tr><td>Daño o reclamo por una prenda</td><td>Revisar y fotografiar cada prenda al recibirla</td></tr>
+        <tr><td>Copia o más competencia</td><td>Marca, combos, rapidez y prioridad en las sucursales de Prime</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 19 RUTA -->
+<section class="slide" data-title="Hoja de ruta">
+  <div class="k a">Hoja de ruta</div>
+  <h2 class="a" style="--i:1">De la firma a la apertura en <em>3-4 semanas</em>.</h2>
+  <div class="a" style="--i:2;margin-top:110px;position:relative">
+    <div style="position:absolute;left:0;right:0;top:34px;height:6px;background:var(--asf3)"></div>
+    <div class="grow" style="position:absolute;left:0;right:0;top:34px;height:6px;background:var(--yel);--i:3"></div>
+    <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:26px;position:relative">
+      <div><div style="width:74px;height:74px;border-radius:50%;background:var(--yel);color:var(--asf);display:grid;place-items:center;font:800 36px var(--d)">1</div><h3 style="font-size:36px;margin:28px 0 10px">Visto bueno</h3><p class="small">La gerencia aprueba la propuesta.</p></div>
+      <div><div style="width:74px;height:74px;border-radius:50%;background:var(--yel);color:var(--asf);display:grid;place-items:center;font:800 36px var(--d)">2</div><h3 style="font-size:36px;margin:28px 0 10px">Contrato</h3><p class="small">Revisado con abogado y contador. 2 años, preaviso de 60 días.</p></div>
+      <div><div style="width:74px;height:74px;border-radius:50%;background:var(--yel);color:var(--asf);display:grid;place-items:center;font:800 36px var(--d)">3</div><h3 style="font-size:36px;margin:28px 0 10px">Tramo 1</h3><p class="small">$4.884.610 contra facturas. SAS, cuenta y factura electrónica.</p></div>
+      <div><div style="width:74px;height:74px;border-radius:50%;background:var(--yel);color:var(--asf);display:grid;place-items:center;font:800 36px var(--d)">4</div><h3 style="font-size:36px;margin:28px 0 10px">Apertura</h3><p class="small">Mesón, TV, vitrina Relevo, personal entrenado y pauta 3 días antes.</p></div>
+      <div><div style="width:74px;height:74px;border-radius:50%;background:var(--tq2);color:var(--asf);display:grid;place-items:center;font:800 36px var(--d)">5</div><h3 style="font-size:36px;margin:28px 0 10px">Revisión mes 3</h3><p class="small">Si no supera 14 al día, las dos partes ajustan antes de seguir.</p></div>
+      <div><div style="width:74px;height:74px;border-radius:50%;background:var(--hue);color:var(--asf);display:grid;place-items:center;font:800 36px var(--d)">6</div><h3 style="font-size:36px;margin:28px 0 10px">Réplica</h3><p class="small">En las sucursales de Prime cuando sostenga 24 al día por 3 meses.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 DECISION -->
+<section class="slide" data-title="La decisión">
+  <div class="pw mL dim" style="right:0;top:0;width:840px;height:1080px"><div class="ph az" style="background-image:url(img/portada.jpg);background-position:50% 30%"></div></div>
+  <div style="position:relative;z-index:2;max-width:1120px">
+    <div class="k a">Lo que pedimos hoy</div>
+    <h2 class="a" style="--i:1;font-size:120px">Tres decisiones para <em>arrancar</em>.</h2>
+    <div class="grid" style="gap:16px;margin-top:40px">
+      <div class="card a" style="--i:2;display:flex;gap:34px;align-items:center"><div class="num y" style="font-size:110px;width:80px">1</div><div><h3 style="font-size:42px;margin:0">Visto bueno al modelo</h3><p>Reparto 20% Prime · 20% abono · 60% administrador. Contrato a 2 años.</p></div></div>
+      <div class="card a" style="--i:3;display:flex;gap:34px;align-items:center"><div class="num y" style="font-size:110px;width:80px">2</div><div><h3 style="font-size:42px;margin:0">Préstamo hasta $9.215.900</h3><p>Sin intereses y por tramos: $4.884.610 antes de abrir; el resto solo si los primeros meses no alcanzan.</p></div></div>
+      <div class="card a" style="--i:4;display:flex;gap:34px;align-items:center"><div class="num y" style="font-size:110px;width:80px">3</div><div><h3 style="font-size:42px;margin:0">El espacio y la recomendación</h3><p>2×2 m visibles, luz, WiFi y que el personal ofrezca el servicio al recibir la moto.</p></div></div>
+    </div>
+  </div>
+  <div class="foot" style="z-index:3"></div>
+</section>
+
+<!-- ANEXO DIVISOR -->
+<section class="slide yel" data-title="Anexo">
+  <div style="margin-top:300px">
+    <div class="k a">Anexo</div>
+    <h1 class="a" style="--i:1;font-size:220px;line-height:.82">El detalle</h1>
+    <p class="lead a" style="--i:2;color:var(--asf)">Precios, gastos, escenarios mes a mes, inversión y condiciones del contrato.</p>
+  </div>
+</section>
+
+<!-- A1 PRECIOS -->
+<section class="slide light" data-title="Anexo · Precios">
+  <div class="k t">Anexo A · Lista de precios</div>
+  <h2 style="font-size:72px">Precio, IVA y lo que le queda al negocio</h2>
+  <table class="t" style="margin-top:44px;font-size:23px">
+    <tr><th>Servicio</th><th class="r">Precio al cliente</th><th class="r">IVA 19%</th><th class="r">Le queda al negocio</th><th class="r">Gasto variable</th><th class="r">Margen</th><th>Tiempo</th></tr>
+    <tr><td>Casco Xpress</td><td class="r">$12.500</td><td class="r">$1.996</td><td class="r">$10.504</td><td class="r">$1.488</td><td class="r">$9.016</td><td>~8 min</td></tr>
+    <tr class="hl"><td>Casco Xpress en combo con lavada (solo mes 1)</td><td class="r">$10.000</td><td class="r">$1.597</td><td class="r">$8.403</td><td class="r">$1.446</td><td class="r">$6.957</td><td>~8 min</td></tr>
+    <tr><td>Tenis Xpress (el par)</td><td class="r">$16.500</td><td class="r">$2.634</td><td class="r">$13.866</td><td class="r">$1.452</td><td class="r">$12.414</td><td>~12 min</td></tr>
+    <tr><td>2 pares de Tenis Xpress</td><td class="r">$31.000</td><td class="r">$4.950</td><td class="r">$26.050</td><td class="r">—</td><td class="r">—</td><td>~24 min</td></tr>
+    <tr><td>3 pares de Tenis Xpress</td><td class="r">$45.000</td><td class="r">$7.185</td><td class="r">$37.815</td><td class="r">—</td><td class="r">—</td><td>~36 min</td></tr>
+    <tr><td>Gorra Xpress</td><td class="r">$10.500</td><td class="r">$1.676</td><td class="r">$8.824</td><td class="r">$548</td><td class="r">$8.276</td><td>~6 min</td></tr>
+    <tr><td><b>Combo casco + Tenis Xpress</b></td><td class="r">$27.000</td><td class="r">$4.311</td><td class="r">$22.689</td><td class="r">$2.906</td><td class="r">$19.783</td><td>~20 min</td></tr>
+    <tr><td>Combo gorra + Tenis Xpress</td><td class="r">$25.000</td><td class="r">$3.992</td><td class="r">$21.008</td><td class="r">$1.966</td><td class="r">$19.043</td><td>~18 min</td></tr>
+    <tr><td>Combo casco + gorra</td><td class="r">$21.000</td><td class="r">$3.353</td><td class="r">$17.647</td><td class="r">$2.002</td><td class="r">$15.645</td><td>~14 min</td></tr>
+    <tr><td style="color:#7A7E87">Tenis Premium (después, precio por revisar)</td><td class="r" style="color:#7A7E87">$30.000</td><td class="r" style="color:#7A7E87">$4.790</td><td class="r" style="color:#7A7E87">$25.210</td><td class="r" style="color:#7A7E87">—</td><td class="r" style="color:#7A7E87">—</td><td style="color:#7A7E87">~20 min</td></tr>
+  </table>
+  <p class="small" style="margin-top:24px">Combo de lanzamiento, solo el mes 1: el cliente paga cualquier lavada + $10.000 por el casco (básica $25.000, premium $30.000, pro $33.000); a Urban Clean le quedan $10.000 con IVA. No se suma con los tenis. Productos Relevo: precio promedio supuesto $50.000 con IVA; con el margen de distribuidor del 28% le quedan al negocio $10.924 por producto. Se supone que 1 de cada 20 clientes compra uno, más 10 al mes por la publicidad de Relevo (31 a 46 al mes). La vitrina la presta Relevo.</p>
+</section>
+
+<!-- A2 GASTOS -->
+<section class="slide light" data-title="Anexo · Gastos">
+  <div class="k t">Anexo B · Gastos del mes</div>
+  <h2 style="font-size:72px">$6.735.004 fijos + $2.332 por servicio</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:70px;margin-top:44px">
+    <table class="t">
+      <tr><th>Gasto fijo</th><th class="r">Al mes</th><th class="r">%</th></tr>
+      <tr><td>Nómina: técnico 42 h ($2.879.688) + auxiliar 21 h ($1.728.673) + bolsa de vacaciones</td><td class="r">$4.735.004</td><td class="r">70%</td></tr>
+      <tr><td>Pauta Meta Ads</td><td class="r">$600.000</td><td class="r">9%</td></tr>
+      <tr><td>Pauta TikTok Ads</td><td class="r">$300.000</td><td class="r">5%</td></tr>
+      <tr><td>Marketing local (QR, habladores, sellos)</td><td class="r">$300.000</td><td class="r">5%</td></tr>
+      <tr><td>Contador externo</td><td class="r">$350.000</td><td class="r">5%</td></tr>
+      <tr><td>Reserva para imprevistos</td><td class="r">$300.000</td><td class="r">4%</td></tr>
+      <tr><td>Dashboard + WhatsApp API</td><td class="r">$80.000</td><td class="r">1%</td></tr>
+      <tr><td>Facturación electrónica</td><td class="r">$70.000</td><td class="r">1%</td></tr>
+      <tr class="tot"><td>Total</td><td class="r">$6.735.004</td><td class="r">100%</td></tr>
+    </table>
+    <div>
+      <table class="t">
+        <tr><th>Gasto variable por servicio promedio</th><th class="r">Valor</th></tr>
+        <tr><td>Espuma limpiadora Relevo (galón institucional)</td><td class="r">$1.220</td></tr>
+        <tr><td>Neutralizador de olores Relevo</td><td class="r">$434</td></tr>
+        <tr><td>Clear Go para el visor</td><td class="r">$150</td></tr>
+        <tr><td>Desgaste de cepillos, microfibras y Crocs</td><td class="r">$159</td></tr>
+        <tr><td>Provisión Régimen Simple (2%, incluye ICA y renta)</td><td class="r">$370</td></tr>
+        <tr><td>Comisión de pagos (QR Bre-B y transferencia)</td><td class="r">$0</td></tr>
+        <tr class="tot"><td>Total</td><td class="r">$2.332</td></tr>
+      </table>
+      <p class="small" style="margin-top:26px">No hay arriendo fijo: el espacio se paga con el 10% de la utilidad. El IVA no es gasto: se cobra y se entrega a la DIAN. Salarios con el mínimo de 2026 ($1.750.905) y prestaciones completas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A3 MES A MES -->
+<section class="slide light" data-title="Anexo · Mes a mes">
+  <div class="k t">Anexo C · Escenarios mes a mes (año 1)</div>
+  <h2 style="font-size:72px">Utilidad y lo que recibe Prime cada mes</h2>
+  <div id="mm" style="margin-top:40px"></div>
+</section>
+
+<!-- A4 INVERSION -->
+<section class="slide light" data-title="Anexo · Inversión">
+  <div class="k t">Anexo D · Inversión inicial</div>
+  <h2 style="font-size:72px">Primer tramo: $4.884.610</h2>
+  <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:70px;margin-top:44px">
+    <table class="t" style="font-size:20px">
+      <tr><th>Ítem</th><th class="r">Costo</th></tr>
+      <tr><td>Mobiliario: mesón con cajones $600.000, iluminación LED $150.000, adecuación eléctrica $150.000</td><td class="r">$900.000</td></tr>
+      <tr><td>Vitrina de productos (la presta Relevo)</td><td class="r">$0</td></tr>
+      <tr><td>TV para el punto</td><td class="r">$1.200.000</td></tr>
+      <tr><td>Pedido de arranque Relevo: 3 galones (espuma, neutralizador, Clear Go)</td><td class="r">$498.610</td></tr>
+      <tr><td>Herramientas: cepillos, microfibras, mopa, trapos y frascos</td><td class="r">$221.000</td></tr>
+      <tr><td>Crocs de cortesía (6 pares)</td><td class="r">$170.000</td></tr>
+      <tr><td>Dotación: delantales con logo, regleta, caneca, guantes</td><td class="r">$120.000</td></tr>
+      <tr><td>Productos Relevo para la vitrina (15 kits)</td><td class="r">$675.000</td></tr>
+      <tr><td>Marca y QR: habladores, pendón, uniformes</td><td class="r">$350.000</td></tr>
+      <tr><td>Constitución SAS, RUT y factura electrónica</td><td class="r">$750.000</td></tr>
+      <tr class="tot"><td>Primer tramo</td><td class="r">$4.884.610</td></tr>
+    </table>
+    <div>
+      <table class="t" style="font-size:20px">
+        <tr><th></th><th class="r">P. Equilibrio</th><th class="r">Moderado</th><th class="r">Optimista</th></tr>
+        <tr><td>Servicios/día meses 1 y 2</td><td class="r">8 y 10</td><td class="r">8 y 10</td><td class="r">10 y 14</td></tr>
+        <tr><td>Primer tramo</td><td class="r">$4.884.610</td><td class="r">$4.884.610</td><td class="r">$4.884.610</td></tr>
+        <tr><td>Fondo de arranque</td><td class="r">$4.331.290</td><td class="r">$4.331.290</td><td class="r">$1.738.704</td></tr>
+        <tr class="tot"><td>Préstamo</td><td class="r">$9.215.900</td><td class="r">$9.215.900</td><td class="r">$6.623.314</td></tr>
+        <tr><td>Deuda saldada</td><td class="r">Mes 122</td><td class="r">Mes 26</td><td class="r">Mes 9</td></tr>
+      </table>
+      <p class="small" style="margin-top:26px">Las sillas de espera las pone el lavadero. El envío de los pedidos de Relevo no está incluido. Herramientas y constitución de la SAS son valores del plan hasta cotizar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A5 CONDICIONES -->
+<section class="slide light" data-title="Anexo · Condiciones">
+  <div class="k t">Anexo E · Condiciones propuestas del contrato</div>
+  <h2 style="font-size:72px">Para revisar con abogado y contador antes de firmar</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px 60px;margin-top:40px;font-size:20px;line-height:1.45">
+    <p><b>Utilidad operativa.</b> Ventas sin IVA menos costo de productos y gastos variables y fijos, con soportes cada mes.</p>
+    <p><b>Préstamo sin intereses.</b> Por tramos: $4.884.610 antes de abrir y el resto solo para cubrir meses negativos.</p>
+    <p><b>Devolución.</b> 20% de cada utilidad positiva, sin cuota mínima y sin abono en meses negativos.</p>
+    <p><b>Participación de Prime.</b> 20% de cada utilidad positiva mientras el negocio opere en su lavadero.</p>
+    <p><b>Pago.</b> En los primeros 10 días del mes siguiente, con el informe mensual.</p>
+    <p><b>Duración.</b> Mínimo 2 años, con preaviso de salida de 60 días para cualquiera de las partes.</p>
+    <p><b>No exclusividad.</b> Urban Clean puede abrir en otros lavaderos; las sucursales de Prime tienen prioridad, con las mismas condiciones y su propia cuenta de deuda.</p>
+    <p><b>Propiedad.</b> Marca, clientes y manual son de Urban Clean SAS. Los equipos e inventario respaldan el préstamo hasta saldarlo.</p>
+    <p><b>Revisión en el mes 3.</b> Si no supera 14 servicios al día, se revisan juntos precio, oferta, pauta o continuidad.</p>
+    <p><b>Acceso a la información.</b> Prime puede ver el dashboard de ventas cuando quiera.</p>
+    <p><b>Productos Relevo.</b> Su margen entra en la utilidad que se reparte.</p>
+    <p><b>Domicilios (segunda fase).</b> Desde el punto, en las horas de menos movimiento.</p>
+  </div>
+</section>
+
+<!-- A6 PENDIENTES -->
+<section class="slide light" data-title="Anexo · Pendientes">
+  <div class="k t">Anexo F · Pendientes antes de firmar</div>
+  <h2 style="font-size:72px">Lo que falta cerrar entre las partes</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px 60px;margin-top:40px">
+    <ul class="ck" style="gap:16px">
+      <li style="font-size:21px">Acordar el monto del préstamo por encima de los $6,4 M conversados</li>
+      <li style="font-size:21px">Cómo se paga el 20% de Prime: 10% como canon de arriendo y 10% como participación</li>
+      <li style="font-size:21px">Qué pasa con la deuda si el negocio cierra antes de saldarla (por ejemplo, los equipos pasan a Prime)</li>
+      <li style="font-size:21px">Qué 8 de las 10 horas del lavadero cubre el punto</li>
+      <li style="font-size:21px">Cómo entrena Prime a su personal para ofrecer el servicio</li>
+    </ul>
+    <ul class="ck" style="gap:16px">
+      <li style="font-size:21px">Tarifa real del Régimen Simple con el contador (provisión del 2%)</li>
+      <li style="font-size:21px">Acuerdo de distribuidor con Relevo: margen, mínimos y devoluciones</li>
+      <li style="font-size:21px">Precio y volumen reales de los productos Relevo</li>
+      <li style="font-size:21px">Cotizar herramientas y elegir proveedores de factura electrónica y WhatsApp API</li>
+      <li style="font-size:21px">Redactar y firmar el contrato con estas condiciones</li>
+    </ul>
+  </div>
+  <p class="small" style="margin-top:44px">Fotos: Unsplash (licencia libre). Logotipo provisional, mientras se diseña la marca definitiva. Las cifras son proyecciones del Modelo de Negocio v7.7 (2 dic 2026) y se confirman con la operación real. No es asesoría financiera, legal ni tributaria.</p>
+</section>
+
+</div>
+<div class="prog" id="prog"></div>
+<div class="hint" id="hint">← → para avanzar · F pantalla completa</div>
+
+<script>
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO').replace(/,/g,'.');
+const fM=n=>(n<0?'−':'')+'$'+(Math.abs(n)/1e6).toFixed(2).replace('.',',')+' M';
+/* ---- competencia ---- */
+function hbars(id,rows,max){
+  document.getElementById(id).innerHTML=rows.map((r,i)=>`
+  <div style="display:flex;align-items:center;gap:22px;margin-bottom:9px">
+    <div style="width:250px;font-size:22px;${r[2]?'color:var(--yel);font-weight:700':'color:var(--mut)'}">${r[0]}</div>
+    <div style="flex:1;height:36px;position:relative">
+      <div class="bar grow" style="--i:${i};--w:${r[1]/max*100}%;background:${r[2]?'var(--yel)':'var(--asf3)'};border-radius:2px"></div>
+      <span style="position:absolute;left:calc(${r[1]/max*100}% + 14px);top:4px;font:800 30px var(--d);${r[2]?'color:var(--yel)':''}">${fmt(r[1]*1000)}</span>
+    </div></div>`).join('');
+}
+hbars('compT',[['Urban Clean',16.5,1],['Run Clean (Clásica)',18.5],['AYDA (mín. 2)',20.95],['Shoes Us Clean',26],['Ecolavando',30],['Clean Rabbit',45]],52);
+hbars('compC',[['Urban Clean',12.5,1],['Circuito Detailing',25],['Mi Casco Limpio',35]],52);
+
+/* ---- equilibrio ---- */
+(function(){
+  const d=[[8,-2617292,'10%'],[10,-1615175,'13%'],[12,-613058,'15%'],[13,-111999,'17%'],[14,389059,'18%'],[18,2393294,'23%'],[24,5399645,'31%']];
+  const H=580,top=40,zero=top+ (5.6/(5.6+2.8))*420, k=420/8.4e6;
+  let h=`<div style="position:absolute;left:0;right:0;top:${zero}px;height:2px;background:var(--hue);opacity:.5"></div>
+  <div style="position:absolute;right:0;top:${zero-34}px;font:600 17px var(--b);color:var(--mut)">$0</div>`;
+  const W=1664, cw=W/d.length;
+  d.forEach((r,i)=>{
+    const v=r[1], hh=Math.abs(v)*k, pos=v>=0, x=i*cw+cw*0.18, w=cw*0.64, be=r[0]===14;
+    const col=pos?'var(--yel)':'#3A3F4A';
+    h+=`<div class="growv" style="--i:${i};position:absolute;left:${x}px;width:${w}px;height:${hh}px;${pos?`top:${zero-hh}px;transform-origin:bottom`:`top:${zero+2}px;transform-origin:top`};background:${col};border-radius:2px"></div>
+    <div style="position:absolute;left:${x-20}px;width:${w+40}px;text-align:center;${pos?`top:${zero-hh-52}px`:`top:${zero+hh+12}px`};font:800 34px var(--d);color:${pos?'var(--yel)':'#E8846B'}">${fM(v)}</div>
+    <div style="position:absolute;left:${x-20}px;width:${w+40}px;text-align:center;top:${H-64}px">
+      <div style="font:800 40px var(--d);${be?'color:var(--yel)':''}">${r[0]}/día</div>
+      <div style="font:500 17px var(--b);color:var(--mut);margin-top:4px">${r[2]} de las motos</div></div>`;
+    if(be) h+=`<div style="position:absolute;left:${x-24}px;width:${w+48}px;top:${zero-hh-110}px;text-align:center"><span class="tag">Equilibrio</span></div>`;
+  });
+  document.getElementById('be').innerHTML=h;
+})();
+
+/* ---- escenarios ---- */
+document.getElementById('esc').innerHTML=[
+ ['Punto de equilibrio','El piso, no la meta','14',18,'mes 4','$389.059','$77.812','Mes 122 (~10 años)','$1,4 M',''],
+ ['Moderado','Arranca igual y crece despacio','18',23,'mes 9','$2.393.294','$478.659','Mes 26','$5,7 M','t'],
+ ['Optimista','Buena aceptación y pauta efectiva','24',31,'mes 5','$5.399.645','$1.079.929','Mes 9','$16,7 M','y'],
+].map((s,i)=>`<div class="card a" style="--i:${i+2};${s[9]==='y'?'background:var(--asf);color:var(--hue);border:none':''}">
+  <span class="tag ${s[9]==='t'?'t':s[9]==='y'?'':'o'}">${s[0]}</span>
+  <p style="margin-top:10px;font-size:20px;${s[9]==='y'?'color:var(--mut)':''}">${s[1]}</p>
+  <div style="display:flex;align-items:baseline;gap:14px;margin-top:18px"><div class="num ${s[9]==='y'?'y':''}" style="font-size:104px">${s[2]}</div><div style="font-size:22px">servicios/día<br><span style="opacity:.65">${s[3]}% de las motos · desde el ${s[4]}</span></div></div>
+  <div class="rule" style="margin:18px 0"></div>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:10px;font-size:21px">
+    <span style="opacity:.7">Utilidad al mes</span><b>${s[5]}</b>
+    <span style="opacity:.7">Prime 20% al mes</span><b>${s[6]}</b>
+    <span style="opacity:.7">Prime recibe en el año 1</span><b class="${s[9]==='y'?'y':''}">${s[8]}</b>
+    <span style="opacity:.7">Préstamo saldado</span><b class="${s[9]==='y'?'y':''}">${s[7]}</b>
+  </div></div>`).join('');
+
+/* ---- lo que recibe Prime ---- */
+(function(){
+  const d=[['Punto de equilibrio','14/día',700307,700307,'Deuda saldada hacia el mes 122'],['Moderado','18/día',2827153,2827153,'Deuda saldada en el mes 26'],['Optimista','24/día',10075408,6623314,'Deuda saldada en el mes 9']];
+  const max=17e6;
+  document.getElementById('prime').innerHTML=d.map((r,i)=>`
+  <div style="display:flex;align-items:center;gap:30px;margin-bottom:34px">
+    <div style="width:300px"><div style="font:800 40px var(--d);text-transform:uppercase">${r[0]}</div><div class="small">${r[1]} estables · ${r[4]}</div></div>
+    <div style="flex:1;display:flex;align-items:center;gap:20px">
+      <div style="display:flex;height:84px;width:${(r[2]+r[3])/max*100}%;gap:3px">
+        <div class="grow" style="--i:${i*2};width:${r[2]/(r[2]+r[3])*100}%;background:var(--yel);display:flex;align-items:center;justify-content:center;font:800 26px var(--d);color:var(--asf);overflow:hidden">${r[2]>2e6?fM(r[2]):''}</div>
+        <div class="grow" style="--i:${i*2+1};flex:1;background:var(--tq2);display:flex;align-items:center;justify-content:center;font:800 26px var(--d);color:var(--asf);overflow:hidden">${r[3]>2e6?fM(r[3]):''}</div>
+      </div>
+      <div class="num ${i==2?'y':''}" style="font-size:70px;white-space:nowrap">${fM(r[2]+r[3])}</div>
+    </div></div>`).join('');
+})();
+
+/* ---- inversion ---- */
+(function(){
+  const t1=[['Mobiliario',900000],['TV',1200000],['Insumos, herramientas, Crocs y dotación',1009610],['Kits Relevo',675000],['Marca, QR y SAS',1100000]];
+  const tot=9215900;
+  const cols=['#FFE600','#EBD400','#D7C200','#C3B000','#AF9E00','#9B8C00','#877A00'];
+  let h=`<div style="display:flex;height:96px;gap:3px">`;
+  t1.forEach((r,i)=>{h+=`<div class="grow" style="--i:${i};width:${r[1]/tot*100}%;background:${cols[i]};position:relative"></div>`});
+  h+=`<div class="grow" style="--i:8;flex:1;background:repeating-linear-gradient(-45deg,#2A2E37 0 14px,#22252D 14px 28px);border:2px dashed #5B606B;display:flex;align-items:center;justify-content:center;font:800 30px var(--d);color:var(--hue)">FONDO DE ARRANQUE $4.331.290 · SOLO SI HACE FALTA</div></div>`;
+  h+=`<div style="display:flex;gap:3px;margin-top:14px">`;
+  t1.forEach((r,i)=>{h+=`<div style="width:${r[1]/tot*100}%;font-size:17px;line-height:1.3;color:var(--mut);padding-right:8px">${r[0]}<br><b style="color:var(--hue);font:800 21px var(--d)">${fmt(r[1])}</b></div>`});
+  h+=`</div><div style="display:flex;margin-top:18px;gap:3px"><div style="width:${4884610/tot*100}%;border-top:3px solid var(--yel);padding-top:10px;font:800 30px var(--d)" class="y">TRAMO 1 ANTES DE ABRIR · $4.884.610</div></div>`;
+  document.getElementById('inv').innerHTML=h;
+})();
+
+/* ---- mes a mes ---- */
+(function(){
+  const sc=[
+   ['Punto de equilibrio',[['1',8,-2716115,0,0],['2',10,-1615175,0,0],['3',12,-613058,0,0],['4-12 c/u',14,389059,77812,77812]],'$700.307 + $700.307'],
+   ['Moderado',[['1',8,-2716115,0,0],['2',10,-1615175,0,0],['3',12,-613058,0,0],['4',13,-111999,0,0],['5',14,389059,77812,77812],['6',15,890118,178024,178024],['7',16,1391177,278235,278235],['8',17,1892235,378447,378447],['9-12 c/u',18,2393294,478659,478659]],'$2.827.153 + $2.827.153'],
+   ['Optimista',[['1',10,-1738704,0,0],['2',14,389059,77812,77812],['3',18,2393294,478659,478659],['4',22,4397528,879506,879506],['5-8 c/u',24,5399645,1079929,1079929],['9',24,5399645,1079929,867622],['10-12 c/u',24,5399645,1079929,0]],'$10.075.408 + $6.623.314']];
+  document.getElementById('mm').innerHTML='<div class="grid" style="grid-template-columns:1fr 1.2fr 1.2fr;gap:36px">'+sc.map(s=>`<div><div style="font:800 32px var(--d);text-transform:uppercase;margin-bottom:12px">${s[0]}</div>
+   <table class="t mm" style="font-size:17px"><tr><th>Mes</th><th class="r">Serv/día</th><th class="r">Utilidad</th><th class="r">Prime 20%</th><th class="r">Abono</th></tr>
+   ${s[1].map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r ${r[2]<0?'neg':''}">${r[2]<0?'−'+fmt(-r[2]):fmt(r[2])}</td><td class="r">${fmt(r[3])}</td><td class="r">${fmt(r[4])}</td></tr>`).join('')}
+   <tr class="tot"><td colspan="3">Prime en el año 1</td><td class="r" colspan="2">${s[2]}</td></tr></table></div>`).join('')+'</div>'+
+   '<p class="small" style="margin-top:22px">Los meses negativos se cubren con el fondo de arranque; ese mes no hay reparto ni abono. El mes 1 lleva la oferta de lanzamiento (casco con lavada a $10.000). En el Optimista, el último abono ($867.622) cae en el mes 9.</p>';
+})();
+
+/* ---- cifras que no se salen de su tarjeta, con cualquier fuente ---- */
+function fitNums(){document.querySelectorAll('.num.fit').forEach(el=>{
+  if(!el.dataset.fs) el.dataset.fs=parseFloat(el.style.fontSize);
+  let f=+el.dataset.fs; el.style.fontSize=f+'px'; el.style.whiteSpace='nowrap';
+  const box=el.parentElement, w=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)-parseFloat(getComputedStyle(box).paddingRight);
+  while(el.scrollWidth>w && f>24){f-=2; el.style.fontSize=f+'px';}
+});}
+fitNums(); if(document.fonts) document.fonts.ready.then(fitNums); window.addEventListener('load',fitNums);
+
+/* ---- footers + numeración ---- */
+const slides=[...document.querySelectorAll('.slide')];
+slides.forEach((s,i)=>{
+  if(i===0) return;
+  let f=s.querySelector('.foot'); if(!f){f=document.createElement('div');f.className='foot';s.appendChild(f);}
+  f.innerHTML=`<div class="brand"><svg><use href="#logo"/></svg>Urban Clean</div><div>Propuesta para Prime Motors Wash · Diciembre 2026</div><div class="pg">${String(i+1).padStart(2,'0')} / ${slides.length}</div>`;
+});
+
+/* ---- count-up ---- */
+function countUp(s){
+  s.querySelectorAll('[data-count]').forEach(el=>{
+    const end=parseFloat(el.dataset.count), dec=+(el.dataset.dec||0), money='money' in el.dataset, t0=performance.now(), D=1300;
+    const final=el.textContent;
+    (function tick(t){const p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,3), v=end*e;
+      el.textContent=money?fmt(v):v.toFixed(dec).replace('.',',');
+      if(p<1) requestAnimationFrame(tick); else el.textContent=final;})(t0);
+  });
+}
+
+/* ---- navegación ---- */
+const deck=document.getElementById('deck'); let cur=0;
+const printMode=matchMedia('print').matches||location.search.includes('print');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));slides[cur].classList.remove('on');cur=n;
+  const s=slides[cur]; void s.offsetWidth; s.classList.add('on'); countUp(s);
+  document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%'; history.replaceState(null,'','#'+(cur+1));}
+if(!printMode){
+  addEventListener('resize',fit);fit();
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+  addEventListener('click',e=>{ if(e.clientX>innerWidth*0.35)go(cur+1); else go(cur-1); });
+  let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+  addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));tx=null});
+  setTimeout(()=>document.getElementById('hint').style.opacity=0,5000);
+  go((parseInt(location.hash.slice(1))||1)-1);
+} else { slides.forEach(s=>s.classList.add('on')); document.body.classList.add('print'); }
+</script>
+</body>
+</html>
