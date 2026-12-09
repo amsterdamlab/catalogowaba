@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent
-NAME = "Urban-Clean-Propuesta-Prime-v7.7"
+NAME = "Urban-Clean-Propuesta-Prime-v7.8"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 
 def fonts_css():
